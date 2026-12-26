@@ -229,3 +229,87 @@ table.bars .bar { display: block; height: 10px; background: var(--accent); borde
 table.bars .bv { width: 28%; text-align: right; color: var(--quiet); white-space: nowrap; }
 
 .status-box { margin: 8px 0 12px; padding: 10px 12px; border-radius: 10px; background: #fff; border: 1px solid var(--line); font-size: 14px; line-height: 1.6; word-break: keep-all; }
+
+/* ---- v13: 일출 색 (색만 바꿈: 위치·크기·글·기능은 그대로) ----
+   로또 공 색(.c1~.c5), 당첨 등수 표시, 통계 그래프 색(--accent)은 뜻이 있는 색이라 바꾸지 않는다.
+   테두리 두께는 크기가 변하지 않도록 안쪽 그림자(inset)로 더한다. */
+:root {
+  color-scheme: light; /* 밝은 화면만 사용. 어두운 화면도 쓰려면 light dark */
+  --pri: light-dark(#A5463A, #FFB596);
+  --main: light-dark(#FFCDB2, #FFB596);
+  --onmain: light-dark(#2A1009, #2E0E08);
+  --mark: light-dark(#E08A66, #FFB596);
+  --edge: light-dark(#EDB59A, #C98468);
+  --onsky: light-dark(#6E0F14, #FFB596);
+  --ink: light-dark(#2A1009, #FBEDE6);
+  --mut: light-dark(#54271F, #E3C2B4);
+  --card: light-dark(#FFFFFF, #2B1613);
+  --tint: light-dark(#FFF6E6, #4A2620);
+  --line: light-dark(#EFD9BC, #6B4036);
+  --warn: light-dark(#760C0A, #FFB0A6);
+  --bg: light-dark(#FFD196, #331711);
+  --sun1: light-dark(#FFF6CF, #86371A);
+  --sun2: light-dark(#FFE27A, #7E3118);
+  --glow1: light-dark(rgba(255,232,150,.95), rgba(190,84,40,.6));
+  --glow2: light-dark(rgba(255,190,110,.55), rgba(130,48,40,.4));
+  --sky1: light-dark(#FF8FA3, #3A1022);
+  --sky2: light-dark(#FF9F7F, #42151A);
+  --sky3: light-dark(#FFB877, #3E1A14);
+  --sky4: light-dark(#FFD59A, #331711);
+  /* 기존 이름을 새 색에 연결 */
+  --quiet: var(--mut);
+  --danger: var(--warn);
+}
+html { background: var(--bg); }
+body { background: none; color: var(--ink); }
+
+/* 일출 배경: 화면에 고정 */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  --at: 76% calc(50px + env(safe-area-inset-top, 0px));
+  --sun-r: 33px;
+  --glow-r: 200px;
+  background:
+    radial-gradient(circle var(--sun-r) at var(--at), var(--sun1) 0, var(--sun2) 92%, transparent 100%),
+    radial-gradient(circle var(--glow-r) at var(--at), var(--glow1) 0, var(--glow2) 45%, transparent 100%),
+    linear-gradient(180deg, var(--sky1) 0%, var(--sky2) 30%, var(--sky3) 65%, var(--sky4) 100%);
+}
+@media (min-width: 768px) {
+  body::before { --sun-r: 55px; --glow-r: 350px; }
+}
+
+/* 하늘 바로 위의 짧은 글씨: 해와 겹쳐도 읽히도록 본문색 */
+.round, .detail-h, .ver { color: var(--ink); }
+
+/* 카드, 입력칸 */
+.card, .round-item { box-shadow: inset 0 0 0 1px var(--line); }
+select, input[type="text"], input[type="date"], textarea, .status-box { background: var(--card); color: var(--ink); }
+::placeholder { color: light-dark(#757575, #B59A90); opacity: 1; }
+input[type="checkbox"] { accent-color: var(--mark); }
+.card a { color: var(--pri); }
+
+/* 긴 글과 번호가 하늘 위에 바로 놓이지 않게 카드 색을 깐다 (자리는 그대로) */
+.game-block, .notice, .empty, #vault-list > .win-line, #vault-list > .hint {
+  background: var(--card);
+  border-radius: 12px;
+  box-shadow: 0 0 0 4px var(--card);
+}
+
+/* 보통 버튼 */
+button { background: var(--card); color: var(--pri); border-color: var(--edge); box-shadow: inset 0 0 0 1px var(--edge); }
+button.round-item { background: var(--card); color: var(--ink); border-color: var(--line); box-shadow: inset 0 0 0 1px var(--line); }
+button.danger, button[data-del] { color: var(--warn); }
+
+/* 가장 중요한 버튼 */
+button.primary { background: var(--main); color: var(--onmain); border-color: var(--mark); box-shadow: inset 0 0 0 1px var(--mark); }
+
+/* 아래 메뉴: 베이지, 고른 메뉴는 살구색과 진한 테두리 */
+.tabs { background: var(--bg); }
+.tabs button { background: light-dark(#F5DFC0, #E3CBA8); color: #2A1009; box-shadow: inset 0 0 0 2px light-dark(#FFFFFF, transparent), 0 1px 4px rgba(120,40,10,.25); }
+.tabs button.active { background: var(--main); color: var(--onmain); box-shadow: inset 0 0 0 3px var(--mark); }
+
+/* 안내 띠, 당첨 등수: 등수 색은 그대로, 글씨는 늘 진한 색 */
+.banner { background: var(--tint); border-color: var(--edge); }
+.rank.r1, .rank.r2, .rank.r3, .rank.r4, .rank.r5 { color: #1b1b1f; }
+
+dialog { background: var(--card); color: var(--ink); }

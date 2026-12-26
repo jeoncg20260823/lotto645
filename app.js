@@ -1,8 +1,8 @@
 /* 로또 번호 추천 — 랜덤·통계·취향·재미 추천, 번호 보관함, 당첨 자동 비교, 통계 */
 
 // 화면에 표시되는 버전. 파일을 고칠 때 sw.js의 CACHE 이름 번호와 같이 올린다.
-const APP_VERSION = 'v12';
-const APP_DATE = '2026-11-26';
+const APP_VERSION = 'v13';
+const APP_DATE = '2026-12-26';
 
 // ===== LOGIC START (화면과 무관한 순수 로직: 시험 대상) =====
 const WEEK_MS = 7 * 24 * 3600 * 1000;
